@@ -1,0 +1,277 @@
+<style>
+  /* Base & Mobile-Responsive Styles */
+  .upou-report {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: #2d3748;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  }
+  .upou-header {
+    text-align: center;
+    border-bottom: 3px solid #7b1113;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+  .upou-header h1 {
+    color: #7b1113;
+    margin: 0 0 10px 0;
+    font-size: 2.2rem;
+  }
+  .upou-header p {
+    color: #718096;
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  h2 {
+    color: #2d3748;
+    border-bottom: 2px solid #edf2f7;
+    padding-bottom: 8px;
+    margin-top: 40px;
+    font-size: 1.8rem;
+  }
+  h3 {
+    color: #7b1113;
+    font-size: 1.3rem;
+  }
+  
+  /* Collapsible Tabs (Accordions) */
+  details.upou-tab {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  details.upou-tab summary {
+    background: #edf2f7;
+    padding: 15px 20px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #2d3748;
+    cursor: pointer;
+    list-style: none; /* Hide default arrow in some browsers */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.upou-tab summary::-webkit-details-marker {
+    display: none; /* Hide default arrow in webkit */
+  }
+  details.upou-tab summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: #7b1113;
+    transition: transform 0.3s ease;
+  }
+  details.upou-tab[open] summary::after {
+    content: '−';
+  }
+  details.upou-tab[open] summary {
+    background: #e2e8f0;
+    border-bottom: 1px solid #cbd5e0;
+  }
+  .upou-tab-content {
+    padding: 20px;
+    background: #ffffff;
+  }
+
+  /* Responsive Tables */
+  .table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+  }
+  table.upou-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Forces scroll on very small screens to preserve layout */
+  }
+  table.upou-table th {
+    background: #7b1113;
+    color: #ffffff;
+    text-align: left;
+    padding: 12px 15px;
+    font-weight: 600;
+  }
+  table.upou-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  table.upou-table tr:nth-child(even) {
+    background: #f7fafc;
+  }
+
+  /* Status Badges */
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .badge-success { background: #c6f6d5; color: #22543d; }
+  .badge-warning { background: #feebc8; color: #7b341e; }
+  .badge-info { background: #e2e8f0; color: #4a5568; }
+
+  /* Agile Pivot Box */
+  .pivot-box {
+    background: #fff5f5;
+    border-left: 5px solid #7b1113;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  @media (max-width: 600px) {
+    .upou-header h1 { font-size: 1.8rem; }
+    details.upou-tab summary { font-size: 1rem; padding: 12px 15px; }
+    .upou-tab-content { padding: 15px; }
+  }
+</style>
+
+<div class="upou-report">
+  
+  <header class="upou-header">
+    <h1>Project Progress Report: IS 215</h1>
+    <p>UPOU Degree Programs Advisor Platform</p>
+    <p style="font-size: 0.9rem; margin-top: 10px;"><strong>Prepared by:</strong> [Placeholder Lead Name] | <strong>Date:</strong> [Placeholder Date]</p>
+  </header>
+
+  <section>
+    <h2>1. Executive Summary</h2>
+    <p>
+      The UPOU Degree Programs Advisor Platform has successfully completed its Proof of Concept (PoC) phase using a localized Sandbox/Free Tier account. We have successfully engineered a full-stack serverless architecture utilizing React, AWS Lambda, API Gateway, S3, and OpenAI GPT models.
+    </p>
+    <p>
+      During this sprint, the team encountered crucial infrastructural limitations and data processing discoveries. By embracing an <strong>Agile Project Management</strong> methodology, we successfully pivoted our architecture and deployment strategies to align with best practices and course constraints. We are currently preparing to migrate the validated codebase into the official <strong>[Placeholder Test Lab Account]</strong> for production deployment.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Our Agile Journey: Architectural & Strategic Pivots</h2>
+    <p>To ensure system stability, AI accuracy, and compliance with the AWS Learner Lab environment, the team executed two major strategic pivots during this sprint.</p>
+
+    <div class="pivot-box">
+      <h3 style="margin-top: 0;">Pivot A: Transitioning Data from JSON to Markdown (.md)</h3>
+      <p><strong>The Challenge:</strong> Our initial roadmap dictated storing UPOU Knowledge Base documents in AWS S3 as structured JSON files for Lambda querying.</p>
+      <p><strong>The Agile Pivot:</strong> During OpenAI integration testing, we observed that feeding strict JSON structures to the LLM degraded the conversational quality of its outputs. We shifted our entire data architecture to <strong>Markdown (.md)</strong>. Because Markdown preserves native human reading hierarchies (headers, lists, bold text), the AI's contextual comprehension drastically improved, virtually eliminating hallucinations. All <code>.md</code> data is now securely version-controlled alongside our code.</p>
+    </div>
+
+    <div class="pivot-box">
+      <h3 style="margin-top: 0;">Pivot B: Transitioning to "Sequential Collaboration"</h3>
+      <p><strong>The Challenge:</strong> We originally planned a "Distributed Pod" development model, relying on AWS IAM to create sub-accounts for all 9 team members within the host account.</p>
+      <p><strong>The Agile Pivot:</strong> Upon confirming with our instructor that the AWS Learner Lab strictly prohibits multi-user IAM creation, we immediately restructured our deployment pipeline. We have established <strong>GitHub as our absolute Source of Truth</strong>. All development and testing now occur locally. Moving forward, deployment to the designated <strong>[Placeholder Test Lab Account]</strong> will be executed via a <em>Sequential Collaboration Model</em>—where each member pushes their validated tasks to GitHub, followed by a unified deployment using the single authorized <code>LabRole</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Technical Progress & Deliverables (By Pod)</h2>
+    <p>Click on the tabs below to expand the detailed technical accomplishments of each development pod achieved during the Sandbox phase.</p>
+
+    <details class="upou-tab">
+      <summary>Pod 1: Data Engineering & S3 <span class="badge badge-success">Completed (Sandbox)</span></summary>
+      <div class="upou-tab-content">
+        <p><strong>Members:</strong> [Placeholder Member 1], [Placeholder Member 2]</p>
+        <ul>
+          <li>Scraped and extracted unstructured data from the official UPOU Helpdesk and Degree Program pages.</li>
+          <li>Re-engineered the data into highly structured Markdown (<code>.md</code>) format optimized for LLM ingestion.</li>
+          <li>Created "Index" files to act as lightweight routing cheat-sheets for the middleware search algorithm.</li>
+          <li>Successfully provisioned the Sandbox S3 bucket with strict "Block Public Access" security policies.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="upou-tab">
+      <summary>Pod 2: Serverless Middleware (AWS Lambda) <span class="badge badge-success">Completed (Sandbox)</span></summary>
+      <div class="upou-tab-content">
+        <p><strong>Members:</strong> [Placeholder Member 3], [Placeholder Member 4], [Placeholder Member 5]</p>
+        <ul>
+          <li>Developed Node.js logic using <code>@aws-sdk/client-s3</code> to securely access the Knowledge Base.</li>
+          <li>Engineered a custom "Word Matching" scoring algorithm to dynamically fetch the most relevant <code>.md</code> file based on the user's chat input.</li>
+          <li>Configured the AWS API Gateway (HTTP) and resolved CORS (Cross-Origin Resource Sharing) policies to allow communication with the EC2 frontend.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="upou-tab">
+      <summary>Pod 3: Generative AI Integration <span class="badge badge-success">Completed (Sandbox)</span></summary>
+      <div class="upou-tab-content">
+        <p><strong>Members:</strong> [Placeholder Member 6], [Placeholder Member 7]</p>
+        <ul>
+          <li>Integrated the OpenAI GPT-4o-mini API via native <code>fetch</code> commands within AWS Lambda.</li>
+          <li>Securely injected API keys into AWS Environment Variables (preventing hardcoded leaks in GitHub).</li>
+          <li>Engineered a highly complex "System Persona" prompting strategy, establishing a State-Machine funnel (Levels 0 through 3) to strictly guide users without hallucinations.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="upou-tab">
+      <summary>Pod 4: Frontend UI & EC2 Deployment <span class="badge badge-success">Completed (Sandbox)</span></summary>
+      <div class="upou-tab-content">
+        <p><strong>Members:</strong> [Placeholder Lead Name], [Placeholder Member 8]</p>
+        <ul>
+          <li>Refactored the initial UI into a responsive, full-screen React Single Page Application (SPA) using Vite and Tailwind CSS v4.</li>
+          <li>Implemented <strong>Global State Management</strong>, allowing persistent chat history and bridging data between the Chat Interface and the Admin Dashboard.</li>
+          <li>Built a secure Admin Dashboard featuring table-filtering, frosted-glass modals, and dynamic status updates.</li>
+          <li>Designed a "Conversational Ticketing" pipeline where the bot bypasses AI to gather manual ticket data (Subject, Description, Email) when requested.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>4. Upcoming Roadmap: Re-establishment Phase</h2>
+    <p>With the Sandbox Proof of Concept complete, the team is now moving to re-establish the application within the official production environment.</p>
+
+    <div class="table-wrapper">
+      <table class="upou-table">
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Task Description</th>
+            <th>Platform</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Version Control</strong></td>
+            <td>Finalize GitHub Repository structure and push all Sandbox assets.</td>
+            <td>GitHub</td>
+            <td><span class="badge badge-info">In Progress</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Cloud Storage</strong></td>
+            <td>Re-provision S3 Bucket in the Test Lab and upload formatted .md data.</td>
+            <td>AWS (Pod 1)</td>
+            <td><span class="badge badge-warning">Pending</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Compute Core</strong></td>
+            <td>Deploy Lambda function, configure API Gateway, and attach standard LabRole.</td>
+            <td>AWS (Pod 2 & 3)</td>
+            <td><span class="badge badge-warning">Pending</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. UI Deployment</strong></td>
+            <td>Provision EC2 Ubuntu instance, install Nginx, build React App, and route traffic.</td>
+            <td>AWS (Pod 4)</td>
+            <td><span class="badge badge-warning">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="margin-top: 40px; text-align: center; color: #718096; font-size: 0.9rem; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+    <p>End of Progress Report. System architecture diagrams and deployment logs will be appended following the final EC2 migration.</p>
+  </section>
+
+</div>
